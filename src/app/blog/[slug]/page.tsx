@@ -8,7 +8,7 @@ import TrainerCard from "@/components/TrainerCard";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Linkedin from "@/components/LinkedinIcon";
 import { aiArtDataUrl } from "@/lib/ai-art";
-import { dayNumber, fmtDate, postBySlug, posts, related } from "@/lib/blog";
+import { canonicalUrl, dayNumber, fmtDate, postBySlug, posts, related } from "@/lib/blog";
 import { SITE_URL, courseBySlug, profile } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -23,9 +23,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: p.description,
     keywords: p.tags,
     authors: [{ name: profile.name, url: profile.linkedin }],
-    alternates: { canonical: `/blog/${p.slug}` },
+    alternates: { canonical: canonicalUrl(p) },
     // Share image comes from ./opengraph-image.tsx (logo + photo + AI background, per post).
-    openGraph: { type: "article", title: p.title, description: p.description, publishedTime: p.date, authors: [profile.name], tags: p.tags, url: `/blog/${p.slug}` },
+    openGraph: { type: "article", title: p.title, description: p.description, publishedTime: p.date, authors: [profile.name], tags: p.tags, url: canonicalUrl(p) },
     twitter: { card: "summary_large_image", title: p.title, description: p.description },
   };
 }
@@ -50,7 +50,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       wordCount: p.words,
       keywords: p.tags.join(", "),
       image: `${SITE_URL}/blog/${p.slug}/opengraph-image`,
-      mainEntityOfPage: `${SITE_URL}/blog/${p.slug}`,
+      mainEntityOfPage: canonicalUrl(p),
       author: { "@type": "Person", name: profile.name, url: profile.linkedin, jobTitle: profile.title },
       publisher: { "@type": "Organization", name: "One Yoto", logo: { "@type": "ImageObject", url: `${SITE_URL}/images/oneyoto-logo.png` } },
       isPartOf: { "@type": "Blog", name: "The Agentic AI Journal", url: `${SITE_URL}/blog` },

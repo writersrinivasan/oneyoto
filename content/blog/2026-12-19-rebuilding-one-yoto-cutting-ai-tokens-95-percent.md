@@ -4,6 +4,7 @@ description: "What I built today: a LangGraph AI mentor on Groq, a Graphify know
 date: 2026-12-19
 tags: [agentic ai, langgraph, graphify, token optimisation, build in public]
 course: agentic-ai-developer-60hr
+oneyoto_in: false
 ---
 
 I teach Agentic AI by taking working systems apart. Today I did the same thing to my own website, and this journal is where I'll write down what I build, what breaks and what I learn, one day at a time.

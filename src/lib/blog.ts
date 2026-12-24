@@ -1,4 +1,5 @@
 import data from "@/data/blog.json";
+import { SITE_URL } from "@/lib/site";
 
 export type Post = {
   slug: string;
@@ -9,6 +10,8 @@ export type Post = {
   tags: string[];
   course: string | null;
   cover: string | null;
+  /** Also published on oneyoto.in, which is then the post's original (canonical) home. */
+  oneyotoIn?: boolean;
   minutes: number;
   words: number;
   toc: { id: string; text: string; depth: number }[];
@@ -19,6 +22,12 @@ export type Post = {
 export const posts = (data as { posts: Post[] }).posts;
 
 export const postBySlug = (slug: string) => posts.find((p) => p.slug === slug);
+
+// oneyoto.in copies every journal post (hourly) and is its original home for search.
+// A post with `oneyoto_in: false` in its frontmatter stays only here, so it keeps this URL.
+const ONEYOTO_IN_JOURNAL = "https://www.oneyoto.in/journal";
+export const canonicalUrl = (p: Post) =>
+  p.oneyotoIn === false ? `${SITE_URL}/blog/${p.slug}` : `${ONEYOTO_IN_JOURNAL}/${p.slug}`;
 
 export function related(post: Post, n = 3) {
   return posts

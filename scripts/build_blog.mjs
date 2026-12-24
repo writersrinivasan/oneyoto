@@ -10,6 +10,7 @@
 // course: agentic-ai-developer-60hr      # optional: course slug for the CTA box
 // cover: /images/srinivasan-srm-stage.jpg # optional: image under public/
 // draft: false                           # optional: true hides the post
+// oneyoto_in: false                      # optional: keep this post off oneyoto.in (it stays canonical here)
 // ---
 // Markdown body (## headings become the table of contents).
 //
@@ -108,6 +109,7 @@ for (const file of files) {
     tags: Array.isArray(data.tags) ? data.tags : data.tags ? [data.tags] : [],
     course: data.course || null,
     cover: data.cover || null,
+    oneyotoIn: data.oneyoto_in !== false,
     minutes: Math.max(1, Math.round(words / 200)),
     words,
     toc,

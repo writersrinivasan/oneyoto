@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...pages.map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.8 })),
     ...courses.map((c) => ({ url: `${SITE_URL}/courses/${c.slug}`, changeFrequency: "monthly" as const, priority: 0.9 })),
-    ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: p.date, changeFrequency: "monthly" as const, priority: 0.7 })),
+    // Posts whose original is oneyoto.in are listed in oneyoto.in's sitemap instead.
+    ...posts.filter((p) => p.oneyotoIn === false).map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: p.date, changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 }
